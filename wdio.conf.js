@@ -51,7 +51,7 @@ export const config = {
     // https://saucelabs.com/platform/platform-configurator
     //
     capabilities: [
-        {
+        /* {
             // Configurações para aplicação híbrida
             platformName: 'Android',
             browserName: 'Chrome',
@@ -60,6 +60,13 @@ export const config = {
             'appium:automationName': 'UiAutomator2',
             'appium:chromedriverAutodownload': true,
             'appium:chromedriverExecutable': 'chromedriver-mobile\\chromedriver.exe'
+        }, */
+        {
+            "platformName": "Android",
+            "appium:platformVersion": "11.0",
+            "appium:deviceName": "nightwatch-android-11",
+            "appium:automationName": "UiAutomator2",
+            "appium:app": "app\\wdio.apk"
         }
     ],
 

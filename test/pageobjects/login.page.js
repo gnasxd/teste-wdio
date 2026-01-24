@@ -1,44 +1,42 @@
-import { $ } from '@wdio/globals'
-import Page from './page.js';
-
-/**
- * sub page containing specific selectors and methods for a specific page
- */
-class LoginPage extends Page {
-    /**
-     * define selectors using getter methods
-     */
-    get inputUsername () {
-        return $('#username');
-    }
-
-    get inputPassword () {
-        return $('#password');
-    }
-
-    get btnSubmit () {
-        return $('button[type="submit"]');
-    }
-
-    /**
-     * a method to encapsule automation code to interact with the page
-     * e.g. to login using username and password
-     */
-    async login (username, password) {
-        await this.inputUsername.setValue(username);
-        await driver.pause(5000);
-        await this.inputPassword.setValue(password);
-         await driver.pause(5000);
-        await this.btnSubmit.click();
-         await driver.pause(5000);
-    }
-
-    /**
-     * overwrite specific options to adapt it to page object
-     */
-    open () {
-        return super.open('login');
-    }
+class LoginPage {
+//Seletores
+get menuLogin() {
+    return $('~Login')
+}
+get campoEmail() {
+    return $('~input-email')
+}
+get campoSenha() {
+    return $('~input-password')
+}
+get botaoLogin() {
+    return $('~button-LOGIN')
+}
+get mensagem() {
+    return $('id=android:id/message')
 }
 
-export default new LoginPage();
+
+//Métodos // Ações
+
+async abrirMenuLogin() {
+    await this.menuLogin.click()
+}
+async preencherLogin(email, senha) {
+    await this.campoEmail.clearValue()
+    await this.campoEmail.setValue(email)
+    await this.campoSenha.clearValue()
+    await this.campoSenha.setValue(senha)
+    await this.botaoLogin.click()
+}
+async mensagemAlerta(){
+return await this.mensagem.getText()
+}
+
+async mensagemDeErro(texto){
+    const elemento = $(`//android.widget.TextView[@text="${texto}"]`)
+    await expect(elemento).toHaveText(texto)
+}
+}
+
+export default new LoginPage()
