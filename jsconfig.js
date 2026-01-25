@@ -1,0 +1,8 @@
+module.exports = {
+    "compilerOptions": {
+        "types": ["node", 
+            "@wdio/globals/types",
+            "@wdio/mocha-framework"
+        ]
+    }
+}

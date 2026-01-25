@@ -5,10 +5,13 @@ describe('Funcionalidade: Login', () => {
         await LoginPage.abrirMenuLogin()
     });
 
+    afterEach(async () => {
+        await browser.relaunchActiveApp()
+    });
+
     it('Deve fazer login com sucesso', async () => {
         await LoginPage.preencherLogin('teste@teste.com', 'teste@123')
         expect(await LoginPage.mensagemAlerta()).toEqual('You are logged in!')
-        await $('id=android:id/button1').click()
 
     });
 
