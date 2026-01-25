@@ -4,7 +4,7 @@ get menuForm () {return $("accessibility id:Forms")}
 get campoTexto () {return $("accessibility id:text-input")} 
 get lableResultado () {return $("accessibility id:input-text-result")}
 get dropDown () {return $("-android uiautomator:new UiSelector().resourceId(\"text_input\")")}
-get opcao () {return $("-android uiautomator:new UiSelector().text(\"This app is awesome\")")}
+
 
 
 
@@ -21,10 +21,11 @@ get opcao () {return $("-android uiautomator:new UiSelector().text(\"This app is
     return await this.lableResultado.getText()
   }
 
-async selecionarOpcao(){
+async selecionarOpcao(txtOpcao){
     //melhorer este método
     await this.dropDown.click()
-    await this.opcao.click()
+    const opcao = $(`-android uiautomator:new UiSelector().text(\"${txtOpcao}\")`)
+    await opcao.click()
 }
 
 async validarOpcao(){
