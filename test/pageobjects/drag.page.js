@@ -4,7 +4,6 @@ class dragPage {
     get menuDrag() {
         return $('~Drag')
     }
-
     get arrastarPeçaol1() {
         return $('~drag-l1')
     }
@@ -32,10 +31,6 @@ class dragPage {
     get arrastarPeçar3() {
         return $('~drag-r3')
     }
-
-
-
-
     //metódos
     async abrirMenuDrag() {
         await this.menuDrag.click()

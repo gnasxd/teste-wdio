@@ -2,10 +2,7 @@ import dragPage from "../pageobjects/drag.page";
 
 describe('Deve abrir o menu de drag', () => {
     beforeEach(async () => {
-
         await dragPage.abrirMenuDrag()
-
-
     });
 
     it.only('Deve montar o quebra-cabeça com os restantes das peças', async () => {
